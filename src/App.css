@@ -1,38 +1,343 @@
-.App {
+body {
+  margin: 0;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background: #f2f8fd;
+  color: #16325c;
+}
+
+.app {
+  padding-top: 90px;
+  background: #f2f8fd;
+  min-height: 100vh;
+}
+
+.header {
+  background: white;
+  border-bottom: 1px solid #e5ecfa;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  box-shadow: 0 4px 16px 0 rgba(29, 100, 180, 0.06);
+}
+
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0099d5;
+  letter-spacing: 1px;
+}
+
+.nav a {
+  margin: 0 18px;
+  color: #264772;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+  font-size: 1.05rem;
+  position: relative;
+}
+
+.nav a:hover {
+  color: #0099d5;
+}
+
+.hero {
+  background: linear-gradient(120deg, #e3f4fd 60%, #b4e0fc 100%);
+  padding: 120px 20px 80px 20px;
+  text-align: center;
+  border-bottom: 1px solid #e5ecfa;
+}
+
+.hero h2 {
+  font-size: 2.7rem;
+  font-weight: 900;
+  color: #16325c;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  font-size: 1.18rem;
+  color: #446087;
+  margin-bottom: 36px;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero button {
+  background: linear-gradient(90deg, #0099d5 40%, #1da1f2 100%);
+  color: white;
+  padding: 14px 38px;
+  border: none;
+  border-radius: 26px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(40, 170, 250, 0.12);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.hero button:hover {
+  background: #0064b1;
+  transform: translateY(-2px) scale(1.03);
+}
+
+.section {
+  padding: 70px 20px;
+  background: #f7fafc;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 38px;
+  color: #16325c;
+  letter-spacing: 0.5px;
+}
+
+.container {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px 0 rgba(29, 100, 180, 0.07);
+  overflow: hidden;
+  border: 1px solid #e5ecfa;
+  transition: box-shadow 0.3s, transform 0.15s;
+  padding: 30px 20px 24px 20px;
+  text-align: center;
+  min-height: 230px;
+}
+
+.card:hover {
+  box-shadow: 0 8px 30px 0 rgba(29, 100, 180, 0.18);
+  transform: translateY(-3px) scale(1.04);
+}
+
+.card-image {
+  background-color: #f0f8ff;
+  height: 120px;
+  border-radius: 12px 12px 0 0;
+  margin-bottom: 18px;
+}
+
+.card-content h4 {
+  margin-bottom: 12px;
+  font-size: 1.15rem;
+  color: #178dd7;
+  font-weight: 700;
+}
+
+.card-content p {
+  font-size: 0.97rem;
+  color: #406089;
+}
+
+.text-center {
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 420px;
+  margin: auto;
+  margin-top: 24px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.form input,
+.form textarea {
+  padding: 13px 15px;
+  font-size: 1rem;
+  border: 1px solid #c5defc;
+  border-radius: 7px;
+  outline: none;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.form textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.form button {
+  background: linear-gradient(90deg, #0099d5 40%, #1da1f2 100%);
+  color: #fff;
+  font-size: 1rem;
+  padding: 12px 0;
+  border: none;
+  border-radius: 20px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  margin-top: 7px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.form button:hover {
+  background: #0074b3;
+}
+
+.footer {
+  background: #005aaa;
+  color: #f8faff;
+  text-align: center;
+  padding: 26px;
+  font-size: 1.01rem;
+  letter-spacing: 0.02em;
+}
+
+.testimoni-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 32px;
+  align-items: stretch; /* Make each card fill the container width */
+}
+
+.testimoni-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(29, 100, 180, 0.06);
+  border: 1px solid #e5ecfa;
+  padding: 22px 32px;
+  width: 100%;
+  text-align: left;
+  transition: box-shadow 0.2s;
+  position: relative;
+  margin: 0 auto; /* Center the card if container is not 100% */
+}
+
+
+
+.testimoni-card:hover {
+  box-shadow: 0 8px 30px 0 rgba(29, 100, 180, 0.12);
+}
+
+.testimoni-name {
+  font-weight: bold;
+  font-size: 1.13rem;
+  color: #178dd7;
+  margin-bottom: 7px;
+}
+
+.testimoni-message {
+  font-size: 1.07rem;
+  color: #264772;
+  margin-bottom: 8px;
+}
+
+.testimoni-date {
+  font-size: 0.91rem;
+  color: #889bb8;
+  text-align: right;
+}
+
+.type-card {
+  width: 300px;
+  height: 300px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 3px 18px #c1e2f799;
+  margin: 28px;
+  padding: 22px 20px 18px 20px;
+  text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
+}
+
+.type-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #189ee9;
+  margin-bottom: 10px;
+}
+
+.type-image {
+  width: 100%;
+  height: 110px;        /* or whatever fits your card */
+  object-fit: contain;  /* show all of the image */
+  margin-bottom: 8px;
+  background: #e6f5fc;  /* soft background for images with transparency */
+  border-radius: 10px;
+}
+
+.featured-projects {
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 32px;
 }
 
-.App-link {
-  color: #61dafb;
+.project-card {
+  width: 370px;
+  height: 330px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 3px 18px #c1e2f799;
+  padding: 24px 18px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.project-image {
+  width: 100%;
+  height: 110px;
+  object-fit: contain;   /* Makes the image fit nicely */
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: #eaf6fe;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 24px 0 #eaf3fa;
+  min-width: 300px;
+  min-height: 260px;
+}
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+.card {
+  flex: 0 1 320px;   /* Or your desired min width */
+  min-width: 300px;
+  max-width: 340px;
+  margin-bottom: 2rem;
+}
+
+.card-img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;  /* Keeps aspect ratio */
+  margin-bottom: 16px;
+  margin-top: 8px;
 }

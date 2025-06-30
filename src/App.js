@@ -1,25 +1,23 @@
 import logo from './logo.svg';
 import './App.css';
+import React, { useEffect, useState } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import HomePage from "./HomePage";
+import ProductTypeList from "./ProductTypeList";
+import ProductDetail from './ProductDetail'; 
+import Header from "./Header";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    
+    <Router>
+      <Header /> 
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/products/type/:typeId" element={<ProductTypeList />} />
+        <Route path="/products/detail/:id" element={<ProductDetail />} />
+      </Routes>
+    </Router>
   );
 }
-
 export default App;
